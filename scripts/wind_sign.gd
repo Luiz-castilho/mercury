@@ -12,7 +12,7 @@ extends Node2D
 ## Usado só se não houver wind_zone: -1 = vento para a esquerda, 1 = direita.
 @export var arrow_direction := -1
 @export var title := "VENTO FORTE"
-@export_multiline var hint := "Rajadas empurram você.\nEspere a calmaria ou atravesse com o dash."
+@export_multiline var hint := "Rajadas empurram você.\nEspere a calmaria para atravessar."
 ## Distância do jogador em que o texto aparece.
 @export var show_distance := 450.0
 ## Posição do texto (a parte de baixo dele) em relação ao pé do poste.

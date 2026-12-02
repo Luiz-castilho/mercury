@@ -203,7 +203,7 @@ func _update_text(delta: float) -> void:
 ## Troca {acao} pelas teclas da ação no Mapa de Entrada (até duas).
 static func format_keys(text: String) -> String:
 	var names := {"jump": "jump", "attack": "attack", "grapple": "grapple",
-		"down": "move_down", "left": "move_left", "right": "move_right", "dash": "dash"}
+		"down": "move_down", "left": "move_left", "right": "move_right"}
 	for key in names:
 		var tag := "{%s}" % key
 		if text.contains(tag):

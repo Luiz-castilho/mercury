@@ -1,7 +1,7 @@
 extends Area2D
 ## Cristal de impulso (Godot 4.x). Use a cena bounce_crystal.tscn.
 ## Ao receber o ataque para baixo do jogador, ele impulsiona o jogador para cima
-## (e devolve o dash aéreo). Reutilizável: arraste a cena quantas vezes quiser.
+## (e devolve o pulo duplo). Reutilizável: arraste a cena quantas vezes quiser.
 ## A DownAttackArea do jogador precisa ter na máscara a camada deste cristal (32).
 
 ## Velocidade vertical dada ao jogador (negativo = para cima). Mais forte que o

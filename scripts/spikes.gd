@@ -8,6 +8,7 @@ extends Area2D
 
 
 func _ready() -> void:
+	add_to_group("hazard")  # os inimigos evitam andar para cá (enemy_safety.gd)
 	body_entered.connect(_on_body_entered)
 
 

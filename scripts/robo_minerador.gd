@@ -15,6 +15,8 @@ extends CharacterBody2D
 ##       ├── Telegraph (Polygon2D ou ColorRect semitransparente) -> "telegraph"
 ##       └── DrillHitbox (Area2D + CollisionShape2D, mesma área do Telegraph) -> "drill_hitbox"
 
+const Safety = preload("res://scripts/enemy_safety.gd")
+
 signal died
 
 enum State { IDLE, CHASE, WINDUP, ATTACK, VULNERABLE, DEAD }
@@ -120,6 +122,10 @@ func _process_idle() -> void:
 		return
 	if is_on_wall() or _ledge_ahead():
 		_face(-facing)
+		if _ledge_ahead():  # perigo dos dois lados: fica parado
+			velocity.x = 0.0
+			_play(&"idle")
+			return
 	velocity.x = facing * patrol_speed
 	_play(&"walk")
 	if sprite:
@@ -156,12 +162,17 @@ func _play(anim: StringName, restart := false) -> void:
 		sprite.play(anim)
 
 
+## Borda (sem chão à frente) ou espinho/vão no caminho.
 func _ledge_ahead() -> bool:
-	if floor_check == null or not is_on_floor():
+	if not is_on_floor():
 		return false
-	floor_check.position.x = absf(floor_check.position.x) * facing
-	floor_check.force_raycast_update()
-	return not floor_check.is_colliding()
+	if Safety.unsafe_ahead(self, facing):
+		return true
+	if floor_check:
+		floor_check.position.x = absf(floor_check.position.x) * facing
+		floor_check.force_raycast_update()
+		return not floor_check.is_colliding()
+	return false
 
 
 func _find_player_in_range() -> bool:

@@ -7,7 +7,7 @@ extends Area2D
 ## (player.gd já tem).
 ##
 ## Ciclo das rajadas: CALMARIA -> AVISO (a poeira começa a correr) -> RAJADA -> ...
-## Durante a rajada o jogador é empurrado na "direction". O dash atravessa o vento.
+## Durante a rajada o jogador é empurrado na "direction".
 
 signal gust_warning
 signal gust_started

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/mercurio_pecas.png" id="1_tex"]
+
+[node name="pedra_09" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -54.5)
+region_enabled = true
+region_rect = Rect2(1066, 875, 215, 109)

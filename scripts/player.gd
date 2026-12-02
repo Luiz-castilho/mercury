@@ -30,6 +30,19 @@ signal health_changed(current: int, maximum: int)
 @export var double_jump_velocity := -400.0
 @export var always_double_jump := false
 
+@export_group("Pistola de laser")
+## Tiro à distância. Segure a tecla para atirar sem parar no ritmo do cooldown.
+@export var laser_enabled := true
+@export var laser_damage := 1
+@export var laser_cooldown := 0.32
+@export var laser_speed := 1100.0
+## Alcance em pixels antes do tiro sumir.
+@export var laser_range := 650.0
+## De onde sai o tiro, a partir do centro do corpo (x é espelhado com o lado).
+@export var laser_muzzle_offset := Vector2(52, 18)
+## Cena opcional para o tiro. Vazio = usa o laser_bolt.gd desenhado por código.
+@export var laser_bolt_scene: PackedScene
+
 @export_group("Wall jump")
 ## Estilo Transformice: encostado na parede, vire para o lado CONTRÁRIO e pule.
 ## O jogador é lançado para longe da parede; para continuar subindo, vire de
@@ -43,11 +56,10 @@ signal health_changed(current: int, maximum: int)
 ## Tempo de tolerância depois de soltar a parede em que o pulo ainda vale
 ## (dá tempo de virar para o outro lado e apertar pulo).
 @export var wall_coyote_time := 0.18
+## Folga para a ordem dos botões: se o pulo vier antes de virar, ainda vale
+## como wall jump se o jogador virar dentro deste tempo.
+@export var wall_jump_input_window := 0.15
 
-@export_group("Dash")
-@export var dash_speed := 900.0
-@export var dash_duration := 0.18
-@export var dash_cooldown := 0.5
 
 @export_group("Ataque")
 @export var attack_damage := 1
@@ -65,7 +77,7 @@ signal health_changed(current: int, maximum: int)
 @export var down_attack_area: Area2D
 
 @export_group("Vida")
-@export var max_health := 5
+@export var max_health := 10
 @export var invulnerability_time := 1.0
 @export var knockback := Vector2(250.0, -250.0)
 ## Se cair abaixo desta altura, o jogador morre.
@@ -78,24 +90,23 @@ const DEFAULT_KEYS := {
 	"move_right": [KEY_D, KEY_RIGHT],
 	"move_down": [KEY_S, KEY_DOWN],
 	"jump": [KEY_SPACE, KEY_W, KEY_UP],
-	"dash": [KEY_SHIFT, KEY_L],
 	"attack": [KEY_J, KEY_X],
 	"grapple": [KEY_K, KEY_E],
+	"shoot": [KEY_I, KEY_C],
 }
 
-var health := 5
+var health := 10
 var facing := 1
 
 var _coyote := 0.0
 var _jump_buffer := 0.0
-var _dash_timer := 0.0
-var _dash_cd := 0.0
-var _can_air_dash := true
 var _air_jumps_max := 0
 var _air_jumps_left := 0
+var _laser_cd := 0.0
 var _wall_normal_x := 0.0   # lado da última parede tocada (+1 parede à esquerda, -1 à direita)
 var _wall_coyote := 0.0
 var _wall_sliding := false
+var _wall_jump_pending := 0.0
 var _attack_timer := 0.0
 var _attack_cd := 0.0
 var _down_attack := false
@@ -129,9 +140,7 @@ func _ready() -> void:
 	_set_area(attack_area, false)
 	_set_area(down_attack_area, false)
 	if _grapple:
-		_grapple.released.connect(func():
-			_can_air_dash = true
-			_air_jumps_left = _air_jumps_max)
+		_grapple.released.connect(func(): _air_jumps_left = _air_jumps_max)
 	refresh_upgrades()
 
 
@@ -148,28 +157,25 @@ func _physics_process(delta: float) -> void:
 	_tick_timers(delta)
 	var dir := Input.get_axis("move_left", "move_right")
 
-	if dir != 0.0 and _dash_timer <= 0.0 and _attack_timer <= 0.0:
+	if dir != 0.0 and _attack_timer <= 0.0:
 		facing = 1 if dir > 0.0 else -1
 		if _sprite:
 			_sprite.flip_h = facing < 0
+
+	_handle_shoot_input()
 
 	if _grapple:
 		if Input.is_action_just_pressed("grapple") and not _grapple.is_attached:
 			_grapple.try_attach()
 		if _grapple.is_attached:
-			_dash_timer = 0.0
 			_grapple.physics_step(delta, dir)
 			move_and_slide()
 			_update_animation(delta)
 			return
 
-	_handle_dash_input()
-	if _dash_timer > 0.0:
-		velocity = Vector2(facing * dash_speed, 0.0)
-	else:
-		_apply_gravity(delta)
-		_handle_horizontal(dir, delta)
-		_handle_jump()
+	_apply_gravity(delta)
+	_handle_horizontal(dir, delta)
+	_handle_jump()
 
 	_handle_attack_input()
 	_update_attack()
@@ -180,7 +186,7 @@ func _physics_process(delta: float) -> void:
 # --- Animação ---------------------------------------------------------------
 
 ## Escolhe a animação pelo estado atual. Nomes no SpriteFrames do AnimatedSprite2D:
-## idle, run, jump, fall, land, dash, attack, attack_down, grapple, hurt, dead.
+## idle, run, jump, fall, land, attack, attack_down, grapple, hurt, dead.
 func _update_animation(delta: float) -> void:
 	if _sprite == null or _sprite.sprite_frames == null:
 		return
@@ -195,8 +201,6 @@ func _update_animation(delta: float) -> void:
 		anim = "hurt"
 	elif _grapple and _grapple.is_attached:
 		anim = "grapple"
-	elif _dash_timer > 0.0:
-		anim = "dash"
 	elif _attack_timer > 0.0:
 		anim = "attack_down" if _down_attack else "attack"
 	elif _wall_sliding:
@@ -241,7 +245,6 @@ func _play_anim(anim: String) -> void:
 func _tick_timers(delta: float) -> void:
 	if is_on_floor():
 		_coyote = coyote_time
-		_can_air_dash = true
 		_air_jumps_left = _air_jumps_max
 		last_safe_position = global_position
 	else:
@@ -253,9 +256,8 @@ func _tick_timers(delta: float) -> void:
 		_jump_buffer -= delta
 
 	_update_wall_contact(delta)
-	_dash_timer -= delta
-	_dash_cd -= delta
 	_attack_cd -= delta
+	_laser_cd -= delta
 	_knockback_timer -= delta
 
 	if _attack_timer > 0.0:
@@ -280,7 +282,7 @@ func _handle_horizontal(dir: float, delta: float) -> void:
 		return
 	var control := 1.0 if is_on_floor() else air_control
 	# O vento desloca a velocidade-alvo: contra o vento você anda mais devagar,
-	# a favor anda mais rápido, e parado é empurrado. O dash ignora o vento.
+	# a favor anda mais rápido, e parado é empurrado.
 	if dir != 0.0:
 		velocity.x = move_toward(velocity.x, dir * speed + wind.x, acceleration * control * delta)
 	else:
@@ -299,28 +301,29 @@ func set_wind(source: Object, force: Vector2) -> void:
 
 
 func _handle_jump() -> void:
+	# Pulo apertado antes de virar: espera o jogador virar para o lado contrário.
+	if _wall_jump_pending > 0.0:
+		_wall_jump_pending -= get_physics_process_delta_time()
+		if _can_wall_jump():
+			_wall_jump_pending = 0.0
+			_do_wall_jump()
+			return
+		if is_on_floor():
+			_wall_jump_pending = 0.0
+		elif _wall_jump_pending <= 0.0 and _air_jumps_left > 0:
+			_do_double_jump()  # não virou a tempo: vira pulo duplo normal
 	if _jump_buffer > 0.0 and _coyote > 0.0:
 		velocity.y = jump_velocity
 		_jump_buffer = 0.0
 		_coyote = 0.0
 	elif Input.is_action_just_pressed("jump") and _can_wall_jump():
 		_do_wall_jump()
+	elif Input.is_action_just_pressed("jump") and _touching_wall_facing_it():
+		_wall_jump_pending = wall_jump_input_window
 	elif Input.is_action_just_pressed("jump") and _air_jumps_left > 0 and not is_on_floor():
-		_air_jumps_left -= 1
-		velocity.y = double_jump_velocity
-		_jump_buffer = 0.0
-		_spawn_double_jump_effect()
+		_do_double_jump()
 	if Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= jump_cut_multiplier
-
-
-func _handle_dash_input() -> void:
-	if Input.is_action_just_pressed("dash") and _dash_cd <= 0.0 and _dash_timer <= 0.0:
-		if is_on_floor() or _can_air_dash:
-			_dash_timer = dash_duration
-			_dash_cd = dash_cooldown
-			if not is_on_floor():
-				_can_air_dash = false
 
 
 # --- Wall jump --------------------------------------------------------------
@@ -350,12 +353,23 @@ func _can_wall_jump() -> bool:
 	return facing == int(_wall_normal_x)
 
 
+func _do_double_jump() -> void:
+	_air_jumps_left -= 1
+	velocity.y = double_jump_velocity
+	_jump_buffer = 0.0
+	_spawn_double_jump_effect()
+
+
+## Encostado (ou acabou de encostar) na parede, mas ainda virado para ela.
+func _touching_wall_facing_it() -> bool:
+	return wall_jump_enabled and not is_on_floor() and _wall_coyote > 0.0 and facing != int(_wall_normal_x)
+
+
 func _do_wall_jump() -> void:
 	velocity = Vector2(_wall_normal_x * wall_jump_push, wall_jump_velocity)
 	_wall_coyote = 0.0
 	_wall_sliding = false
 	_jump_buffer = 0.0
-	_can_air_dash = true
 
 
 ## Lê do SceneManager quais melhorias o jogador já tem.
@@ -433,8 +447,53 @@ func _try_hit(target: Node) -> void:
 	if _down_attack:
 		var strength = target.get("bounce_velocity")  # cristais têm impulso próprio
 		velocity.y = strength if strength != null else pogo_velocity
-		_can_air_dash = true
 		_air_jumps_left = _air_jumps_max
+
+
+# --- Pistola de laser -------------------------------------------------------
+
+func _handle_shoot_input() -> void:
+	if not laser_enabled or _laser_cd > 0.0:
+		return
+	if not InputMap.has_action("shoot") or not Input.is_action_pressed("shoot"):
+		return
+	_laser_cd = laser_cooldown
+	_fire_laser()
+
+
+func _fire_laser() -> void:
+	var bolt: Node2D
+	if laser_bolt_scene:
+		bolt = laser_bolt_scene.instantiate()
+	else:
+		bolt = load("res://scripts/laser_bolt.gd").new()
+	var body := get_node_or_null("CollisionShape2D") as Node2D
+	var center := body.global_position if body else global_position
+	var muzzle := center + Vector2(laser_muzzle_offset.x * facing, laser_muzzle_offset.y)
+	bolt.set("direction", Vector2(facing, 0))
+	bolt.set("shooter", self)
+	bolt.set("damage", laser_damage)
+	bolt.set("speed", laser_speed)
+	bolt.set("max_distance", laser_range)
+	get_parent().add_child(bolt)
+	bolt.global_position = muzzle
+	_muzzle_flash(muzzle)
+	if _sprite and _sprite.sprite_frames.has_animation("shoot"):
+		_sprite.play("shoot")
+
+
+func _muzzle_flash(at: Vector2) -> void:
+	var flash := Node2D.new()
+	flash.z_index = 6
+	flash.draw.connect(func():
+		flash.draw_circle(Vector2.ZERO, 11.0, Color(0.35, 0.82, 1.0, 0.45))
+		flash.draw_circle(Vector2.ZERO, 5.0, Color(1, 1, 1, 0.95)))
+	get_parent().add_child(flash)
+	flash.global_position = at
+	var tween := flash.create_tween()
+	tween.tween_property(flash, "scale", Vector2(1.6, 1.6), 0.07)
+	tween.parallel().tween_property(flash, "modulate:a", 0.0, 0.07)
+	tween.tween_callback(flash.queue_free)
 
 
 func _set_area(area: Area2D, enabled: bool) -> void:
@@ -455,7 +514,6 @@ func take_damage(amount: int, from_position := Vector2.ZERO) -> void:
 		return
 	_invuln = invulnerability_time
 	_knockback_timer = 0.2
-	_dash_timer = 0.0
 	var push := signf(global_position.x - from_position.x)
 	if push == 0.0:
 		push = -facing
@@ -473,7 +531,6 @@ func return_to_safe_position() -> void:
 		_grapple.release()
 	global_position = last_safe_position
 	velocity = Vector2.ZERO
-	_dash_timer = 0.0
 
 
 func _reset_safe_position() -> void:

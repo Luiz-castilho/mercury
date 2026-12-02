@@ -1,0 +1,308 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_01.tscn" id="1_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_02.tscn" id="2_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_03.tscn" id="3_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_04.tscn" id="4_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_05.tscn" id="5_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_06.tscn" id="6_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_07.tscn" id="7_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_08.tscn" id="8_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_09.tscn" id="9_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_10.tscn" id="10_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_11.tscn" id="11_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_12.tscn" id="12_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_13.tscn" id="13_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_14.tscn" id="14_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_15.tscn" id="15_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_16.tscn" id="16_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_17.tscn" id="17_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_18.tscn" id="18_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_19.tscn" id="19_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_20.tscn" id="20_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_21.tscn" id="21_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_22.tscn" id="22_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_23.tscn" id="23_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_24.tscn" id="24_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_25.tscn" id="25_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_26.tscn" id="26_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_27.tscn" id="27_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_28.tscn" id="28_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_29.tscn" id="29_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_30.tscn" id="30_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_31.tscn" id="31_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_32.tscn" id="32_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_33.tscn" id="33_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_34.tscn" id="34_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_35.tscn" id="35_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_36.tscn" id="36_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_37.tscn" id="37_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_38.tscn" id="38_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_39.tscn" id="39_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_40.tscn" id="40_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_41.tscn" id="41_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_42.tscn" id="42_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_43.tscn" id="43_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_44.tscn" id="44_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_45.tscn" id="45_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_46.tscn" id="46_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_47.tscn" id="47_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_48.tscn" id="48_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_49.tscn" id="49_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_50.tscn" id="50_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_51.tscn" id="51_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_52.tscn" id="52_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_53.tscn" id="53_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_54.tscn" id="54_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/bloco_55.tscn" id="55_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_01.tscn" id="56_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_02.tscn" id="57_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_03.tscn" id="58_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_04.tscn" id="59_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_05.tscn" id="60_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_06.tscn" id="61_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/rampa_07.tscn" id="62_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/plataforma_01.tscn" id="63_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/plataforma_02.tscn" id="64_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/plataforma_03.tscn" id="65_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_01.tscn" id="66_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_02.tscn" id="67_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_03.tscn" id="68_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_04.tscn" id="69_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_05.tscn" id="70_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_06.tscn" id="71_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_07.tscn" id="72_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_08.tscn" id="73_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_09.tscn" id="74_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_10.tscn" id="75_p"]
+[ext_resource type="PackedScene" path="res://art/props/mercurio/pedra_11.tscn" id="76_p"]
+
+[node name="CatalogoPecasMercurio" type="Node2D"]
+
+[node name="bloco_01" parent="." instance=ExtResource("1_p")]
+position = Vector2(137.5, 179)
+
+[node name="bloco_02" parent="." instance=ExtResource("2_p")]
+position = Vector2(244, 165)
+
+[node name="bloco_03" parent="." instance=ExtResource("3_p")]
+position = Vector2(344, 173)
+
+[node name="bloco_04" parent="." instance=ExtResource("4_p")]
+position = Vector2(438.5, 157)
+
+[node name="bloco_05" parent="." instance=ExtResource("5_p")]
+position = Vector2(528, 157)
+
+[node name="bloco_06" parent="." instance=ExtResource("6_p")]
+position = Vector2(620, 157)
+
+[node name="bloco_07" parent="." instance=ExtResource("7_p")]
+position = Vector2(716.5, 157)
+
+[node name="bloco_08" parent="." instance=ExtResource("8_p")]
+position = Vector2(814, 158)
+
+[node name="bloco_09" parent="." instance=ExtResource("9_p")]
+position = Vector2(908.5, 158)
+
+[node name="bloco_10" parent="." instance=ExtResource("10_p")]
+position = Vector2(1006, 158)
+
+[node name="bloco_11" parent="." instance=ExtResource("11_p")]
+position = Vector2(1107.5, 173)
+
+[node name="bloco_12" parent="." instance=ExtResource("12_p")]
+position = Vector2(1207.5, 173)
+
+[node name="bloco_13" parent="." instance=ExtResource("13_p")]
+position = Vector2(1301, 174)
+
+[node name="bloco_14" parent="." instance=ExtResource("14_p")]
+position = Vector2(1402, 175)
+
+[node name="bloco_15" parent="." instance=ExtResource("15_p")]
+position = Vector2(137.5, 292)
+
+[node name="bloco_16" parent="." instance=ExtResource("16_p")]
+position = Vector2(292.5, 292)
+
+[node name="bloco_17" parent="." instance=ExtResource("17_p")]
+position = Vector2(483, 292)
+
+[node name="bloco_18" parent="." instance=ExtResource("18_p")]
+position = Vector2(668.5, 292)
+
+[node name="bloco_19" parent="." instance=ExtResource("19_p")]
+position = Vector2(858.5, 292)
+
+[node name="bloco_20" parent="." instance=ExtResource("20_p")]
+position = Vector2(1037.5, 292)
+
+[node name="bloco_21" parent="." instance=ExtResource("21_p")]
+position = Vector2(1197.5, 292)
+
+[node name="bloco_22" parent="." instance=ExtResource("22_p")]
+position = Vector2(1315.5, 292)
+
+[node name="bloco_23" parent="." instance=ExtResource("23_p")]
+position = Vector2(1407.5, 292)
+
+[node name="bloco_24" parent="." instance=ExtResource("24_p")]
+position = Vector2(136.5, 401)
+
+[node name="bloco_25" parent="." instance=ExtResource("25_p")]
+position = Vector2(244, 400)
+
+[node name="bloco_26" parent="." instance=ExtResource("26_p")]
+position = Vector2(343.5, 399)
+
+[node name="bloco_27" parent="." instance=ExtResource("27_p")]
+position = Vector2(438, 398)
+
+[node name="bloco_28" parent="." instance=ExtResource("28_p")]
+position = Vector2(528, 398)
+
+[node name="bloco_29" parent="." instance=ExtResource("29_p")]
+position = Vector2(619.5, 399)
+
+[node name="bloco_30" parent="." instance=ExtResource("30_p")]
+position = Vector2(716.5, 398)
+
+[node name="bloco_31" parent="." instance=ExtResource("31_p")]
+position = Vector2(812, 399)
+
+[node name="bloco_32" parent="." instance=ExtResource("32_p")]
+position = Vector2(906, 400)
+
+[node name="bloco_33" parent="." instance=ExtResource("33_p")]
+position = Vector2(1005.5, 399)
+
+[node name="bloco_34" parent="." instance=ExtResource("34_p")]
+position = Vector2(1107, 400)
+
+[node name="bloco_35" parent="." instance=ExtResource("35_p")]
+position = Vector2(1207.5, 398)
+
+[node name="bloco_36" parent="." instance=ExtResource("36_p")]
+position = Vector2(1302.5, 398)
+
+[node name="bloco_37" parent="." instance=ExtResource("37_p")]
+position = Vector2(1402, 400)
+
+[node name="bloco_38" parent="." instance=ExtResource("38_p")]
+position = Vector2(133.5, 506)
+
+[node name="bloco_39" parent="." instance=ExtResource("39_p")]
+position = Vector2(303.5, 505)
+
+[node name="bloco_40" parent="." instance=ExtResource("40_p")]
+position = Vector2(456, 505)
+
+[node name="bloco_41" parent="." instance=ExtResource("41_p")]
+position = Vector2(611, 501)
+
+[node name="bloco_42" parent="." instance=ExtResource("42_p")]
+position = Vector2(756.5, 501)
+
+[node name="bloco_43" parent="." instance=ExtResource("43_p")]
+position = Vector2(920.5, 508)
+
+[node name="bloco_44" parent="." instance=ExtResource("44_p")]
+position = Vector2(1087, 508)
+
+[node name="bloco_45" parent="." instance=ExtResource("45_p")]
+position = Vector2(1237, 508)
+
+[node name="bloco_46" parent="." instance=ExtResource("46_p")]
+position = Vector2(1402.5, 505)
+
+[node name="bloco_47" parent="." instance=ExtResource("47_p")]
+position = Vector2(134.5, 602)
+
+[node name="bloco_48" parent="." instance=ExtResource("48_p")]
+position = Vector2(304, 609)
+
+[node name="bloco_49" parent="." instance=ExtResource("49_p")]
+position = Vector2(465.5, 608)
+
+[node name="bloco_50" parent="." instance=ExtResource("50_p")]
+position = Vector2(612.5, 606)
+
+[node name="bloco_51" parent="." instance=ExtResource("51_p")]
+position = Vector2(758.5, 604)
+
+[node name="bloco_52" parent="." instance=ExtResource("52_p")]
+position = Vector2(920.5, 609)
+
+[node name="bloco_53" parent="." instance=ExtResource("53_p")]
+position = Vector2(1088.5, 610)
+
+[node name="bloco_54" parent="." instance=ExtResource("54_p")]
+position = Vector2(1238, 616)
+
+[node name="bloco_55" parent="." instance=ExtResource("55_p")]
+position = Vector2(1403.5, 616)
+
+[node name="rampa_01" parent="." instance=ExtResource("56_p")]
+position = Vector2(164, 721)
+
+[node name="rampa_02" parent="." instance=ExtResource("57_p")]
+position = Vector2(374, 720)
+
+[node name="rampa_03" parent="." instance=ExtResource("58_p")]
+position = Vector2(602.5, 721)
+
+[node name="rampa_04" parent="." instance=ExtResource("59_p")]
+position = Vector2(787.5, 723)
+
+[node name="rampa_05" parent="." instance=ExtResource("60_p")]
+position = Vector2(956, 721)
+
+[node name="rampa_06" parent="." instance=ExtResource("61_p")]
+position = Vector2(1162, 721)
+
+[node name="rampa_07" parent="." instance=ExtResource("62_p")]
+position = Vector2(1367, 719)
+
+[node name="plataforma_01" parent="." instance=ExtResource("63_p")]
+position = Vector2(241.5, 860)
+
+[node name="plataforma_02" parent="." instance=ExtResource("64_p")]
+position = Vector2(548.5, 861)
+
+[node name="plataforma_03" parent="." instance=ExtResource("65_p")]
+position = Vector2(882.5, 860)
+
+[node name="pedra_01" parent="." instance=ExtResource("66_p")]
+position = Vector2(1166.5, 854)
+
+[node name="pedra_02" parent="." instance=ExtResource("67_p")]
+position = Vector2(1368.5, 853)
+
+[node name="pedra_03" parent="." instance=ExtResource("68_p")]
+position = Vector2(145, 971)
+
+[node name="pedra_04" parent="." instance=ExtResource("69_p")]
+position = Vector2(294.5, 973)
+
+[node name="pedra_05" parent="." instance=ExtResource("70_p")]
+position = Vector2(444.5, 979)
+
+[node name="pedra_06" parent="." instance=ExtResource("71_p")]
+position = Vector2(614.5, 977)
+
+[node name="pedra_07" parent="." instance=ExtResource("72_p")]
+position = Vector2(783.5, 973)
+
+[node name="pedra_08" parent="." instance=ExtResource("73_p")]
+position = Vector2(960, 976)
+
+[node name="pedra_09" parent="." instance=ExtResource("74_p")]
+position = Vector2(1173.5, 984)
+
+[node name="pedra_10" parent="." instance=ExtResource("75_p")]
+position = Vector2(1361, 973)
+
+[node name="pedra_11" parent="." instance=ExtResource("76_p")]
+position = Vector2(1430, 949)

@@ -10,12 +10,17 @@ extends Node2D
 ## Limites da câmera na fase (dois Marker2D: canto superior esquerdo e inferior direito).
 @export var camera_top_left: Marker2D
 @export var camera_bottom_right: Marker2D
+## Música de ambiente da fase (toca em loop pelo MusicManager).
+@export var music: AudioStream
 ## Distância abaixo do limite inferior da câmera em que a queda é considerada fatal.
 @export var fall_margin := 100.0
 
 
 func _ready() -> void:
 	SceneManager.current_level_id = level_id
+	var music_manager := get_node_or_null("/root/MusicManager")
+	if music_manager:
+		music_manager.set_level_music(music)  # se já estiver tocando, continua
 	player.global_position = _get_spawn_position()
 	_setup_camera()
 	if player.has_signal("died"):

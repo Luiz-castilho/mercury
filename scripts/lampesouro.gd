@@ -15,6 +15,8 @@ extends CharacterBody2D
 ##       └── LaserHitbox (Area2D + CollisionShape2D, mesma área do Telegraph) -> "laser_hitbox"
 ## Coloque o LaserPivot/Telegraph/LaserHitbox À DIREITA do besouro; o script espelha.
 
+const Safety = preload("res://scripts/enemy_safety.gd")
+
 signal died
 
 enum State { IDLE, ALERT, CHARGE, FIRE, COOLDOWN, DEAD }
@@ -112,8 +114,13 @@ func _process_idle() -> void:
 		_enter(State.ALERT)
 		return
 	if patrol_speed > 0.0:
-		if is_on_wall():
+		# vira na parede, na borda e antes de espinhos/vãos
+		if is_on_wall() or Safety.unsafe_ahead(self, facing):
 			_face(-facing)
+			if Safety.unsafe_ahead(self, facing):  # perigo dos dois lados: fica parado
+				velocity.x = 0.0
+				_play(&"idle")
+				return
 		velocity.x = facing * patrol_speed
 		_play(&"walk")
 	else:

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/mercurio_pecas.png" id="1_tex"]
+
+[node name="rampa_06" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -48.5)
+region_enabled = true
+region_rect = Rect2(1064, 624, 196, 97)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-96, -5, 93, -6, 95, -90, 91, -94, -5, -94, -19, -90, -83, -29)

@@ -28,6 +28,11 @@ signal fight_ended
 ## Pausa entre o chefe cair e as portas abrirem.
 @export var victory_delay := 1.5
 
+@export_group("Música")
+## Música da luta: entra quando a porta fecha. Ao vencer, volta a música da fase.
+## Se o jogador morrer, a fase recarrega e a música da fase volta sozinha.
+@export var boss_music: AudioStream
+
 @export_group("Fundo da arena")
 ## Imagem de fundo que aparece quando a luta começa e fica enquanto o jogador
 ## estiver dentro da arena. Se ele morrer, a fase recarrega no checkpoint e o
@@ -74,6 +79,9 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _start_fight() -> void:
+	var music_manager := get_node_or_null("/root/MusicManager")
+	if music_manager and boss_music:
+		music_manager.play(boss_music, true)  # sempre começa do início
 	_build_background()
 	_set_background_visible(true)
 	for door in entrance_doors:
@@ -87,6 +95,9 @@ func _start_fight() -> void:
 
 func _on_boss_defeated() -> void:
 	await get_tree().create_timer(victory_delay).timeout
+	var music_manager := get_node_or_null("/root/MusicManager")
+	if music_manager and boss_music:
+		music_manager.play_level_music()
 	for door in entrance_doors + exit_doors:
 		door.open()
 	_set_camera_limits(false)
