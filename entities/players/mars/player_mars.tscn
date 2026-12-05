@@ -1,0 +1,88 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://entities/players/mars/player_mars.gd" id="1_hero"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_vis"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="3_hp"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="4_hb"]
+[ext_resource type="Script" path="res://components/weapon/weapon_component.gd" id="5_wp"]
+[ext_resource type="Resource" path="res://data/weapons/laser_gun.tres" id="6_laser"]
+[ext_resource type="Resource" path="res://data/physics/mars_physics.tres" id="7_phys"]
+[ext_resource type="Script" path="res://components/platformer/survival/survival_manager.gd" id="8_sv"]
+[ext_resource type="Resource" path="res://data/physics/mars_survival.tres" id="9_rules"]
+[ext_resource type="PackedScene" path="res://effects/red_smoke/red_smoke.tscn" id="10_smoke"]
+[ext_resource type="PackedScene" path="res://entities/projectiles/spear_throw.tscn" id="11_spear"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(45, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(49, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spear"]
+size = Vector2(81, 22)
+
+[node name="PlayerMars" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_hero")
+physics = ExtResource("7_phys")
+spear_throw_scene = ExtResource("11_spear")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(0.9, 0.9)
+script = ExtResource("2_vis")
+points = PackedVector2Array(-18, -52, 18, -52, 26, -26, 26, 20, 20, 50, -20, 50, -26, 20, -26, -26)
+fill_color = Color(0.86, 0.9, 0.93, 1)
+outline_color = Color(0.1, 0.12, 0.16, 1)
+outline_width = 4.0
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(54, -4)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_hp")
+max_health = 10
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="LaserGun" type="Node" parent="."]
+script = ExtResource("5_wp")
+data = ExtResource("6_laser")
+
+[node name="SpearHitbox" type="Area2D" parent="."]
+position = Vector2(77, -4)
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpearHitbox"]
+shape = SubResource("RectangleShape2D_spear")
+
+[node name="Visual" type="Node2D" parent="SpearHitbox"]
+script = ExtResource("2_vis")
+points = PackedVector2Array(-40, -4, 27, -4, 40, 0, 27, 4, -40, 4)
+fill_color = Color(0.95, 0.85, 0.5, 1)
+outline_color = Color(0.2, 0.15, 0.1, 1)
+outline_width = 2.0
+
+[node name="SurvivalManager" type="Node" parent="."]
+script = ExtResource("8_sv")
+rules = ExtResource("9_rules")
+breach_smoke = ExtResource("10_smoke")
+
+[node name="HookRope" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(0, 0, 0, 0)
+width = 4.0
+default_color = Color(0.9, 0.85, 0.6, 1)

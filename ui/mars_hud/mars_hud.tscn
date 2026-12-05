@@ -1,0 +1,202 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/mars_hud/mars_hud.gd" id="1_hud"]
+
+[node name="MarsHud" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Root/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Top" type="HBoxContainer" parent="Root/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="HealthLabel" type="Label" parent="Root/Margin/VBox/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "VIDA 10/10"
+
+[node name="HealthBar" type="ProgressBar" parent="Root/Margin/VBox/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 36)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 10.0
+step = 0.01
+value = 10.0
+show_percentage = false
+
+[node name="Survival" type="VBoxContainer" parent="Root/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SuitRow" type="HBoxContainer" parent="Root/Margin/VBox/Survival"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="ColorRect" parent="Root/Margin/VBox/Survival/SuitRow"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.85, 0.85, 0.9, 1)
+
+[node name="SuitLabel" type="Label" parent="Root/Margin/VBox/Survival/SuitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "SuitLabel"
+
+[node name="SuitBar" type="ProgressBar" parent="Root/Margin/VBox/Survival/SuitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 10.0
+step = 0.01
+show_percentage = false
+
+[node name="ColdRow" type="HBoxContainer" parent="Root/Margin/VBox/Survival"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="ColorRect" parent="Root/Margin/VBox/Survival/ColdRow"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.4, 0.7, 1, 1)
+
+[node name="ColdLabel" type="Label" parent="Root/Margin/VBox/Survival/ColdRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ColdLabel"
+
+[node name="ColdBar" type="ProgressBar" parent="Root/Margin/VBox/Survival/ColdRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 10.0
+step = 0.01
+show_percentage = false
+
+[node name="CrouchRow" type="HBoxContainer" parent="Root/Margin/VBox/Survival"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="ColorRect" parent="Root/Margin/VBox/Survival/CrouchRow"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.5, 0.5, 1, 1)
+
+[node name="CrouchLabel" type="Label" parent="Root/Margin/VBox/Survival/CrouchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CrouchLabel"
+
+[node name="CrouchBar" type="ProgressBar" parent="Root/Margin/VBox/Survival/CrouchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 10.0
+step = 0.01
+show_percentage = false
+
+[node name="GasRow" type="HBoxContainer" parent="Root/Margin/VBox/Survival"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="ColorRect" parent="Root/Margin/VBox/Survival/GasRow"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.45, 0.45, 0.5, 1)
+
+[node name="GasLabel" type="Label" parent="Root/Margin/VBox/Survival/GasRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "GasLabel"
+
+[node name="GasBar" type="ProgressBar" parent="Root/Margin/VBox/Survival/GasRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 24)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 10.0
+step = 0.01
+show_percentage = false
+
+[node name="ToastLabel" type="Label" parent="Root/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="Banner" type="CenterContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BannerLabel" type="Label" parent="Root/Banner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.35, 0.3, 1)
+theme_override_font_sizes/font_size = 110
+text = "FIM"
+horizontal_alignment = 1

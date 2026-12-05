@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/lava/lava_beast.gd" id="1_beast"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="2_hp"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="3_hb"]
+[ext_resource type="SpriteFrames" path="res://entities/enemies/lava/lava_frames.tres" id="4_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(140, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(170, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fire"]
+size = Vector2(250, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(130, 100)
+
+[node name="LavaBeast" type="CharacterBody2D" groups=["lava_beast"]]
+collision_layer = 0
+collision_mask = 33
+script = ExtResource("1_beast")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(0, 55)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("4_frames")
+animation = &"walk"
+autoplay = "walk"
+centered = false
+offset = Vector2(-260, -300)
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_hp")
+max_health = 6
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hb")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="FireZone" type="Area2D" parent="."]
+position = Vector2(230, -20)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FireZone"]
+shape = SubResource("RectangleShape2D_fire")
+
+[node name="ContactZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactZone"]
+shape = SubResource("RectangleShape2D_contact")
+
+[node name="LedgeRay" type="RayCast2D" parent="."]
+position = Vector2(80, 40)
+target_position = Vector2(0, 90)
+collision_mask = 33

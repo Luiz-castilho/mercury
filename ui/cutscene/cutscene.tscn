@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/cutscene/cutscene.gd" id="1_cs"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/blip.wav" id="2_blip"]
+
+[node name="Cutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cs")
+
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Image" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 850.0
+offset_right = 1720.0
+offset_bottom = 1040.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 46
+autowrap_mode = 3
+visible_characters = 0
+
+[node name="Arrow" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1790.0
+offset_top = 985.0
+offset_right = 1860.0
+offset_bottom = 1050.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "▼"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 1030.0
+offset_right = 500.0
+offset_bottom = 1070.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 22
+text = "ENTER: avançar    ESC: pular"
+
+[node name="Blip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_blip")
+volume_db = -6.0

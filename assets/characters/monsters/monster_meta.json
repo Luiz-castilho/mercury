@@ -1,0 +1,29 @@
+{
+ "mud": {
+  "cell": [
+   150,
+   120
+  ],
+  "cols": 6,
+  "rows": 5,
+  "feet_y": 112
+ },
+ "cloud": {
+  "cell": [
+   234,
+   176
+  ],
+  "cols": 6,
+  "rows": 4,
+  "feet_y": 88
+ },
+ "spider": {
+  "cell": [
+   120,
+   100
+  ],
+  "cols": 6,
+  "rows": 4,
+  "feet_y": 99
+ }
+}

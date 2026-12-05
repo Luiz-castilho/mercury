@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://world/pickup/pickup.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(90, 90)
+
+[node name="HookItem" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_r")
+kind = "hook"
+message = "GANCHO OBTIDO! (tecla Q perto de uma pedra)"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_r")
+points = PackedVector2Array(-8, -34, 8, -34, 8, 10, 26, 10, 26, 24, -26, 24, -26, 10, -8, 10)
+fill_color = Color(0.85, 0.75, 0.4, 1)
+outline_color = Color(1, 1, 1, 1)
+outline_width = 3

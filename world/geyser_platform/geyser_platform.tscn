@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dn8tu42povgmo"]
+
+[ext_resource type="Script" path="res://world/geyser_platform/geyser_platform.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(320, 40)
+
+[node name="GeyserPlatform" type="AnimatableBody2D" unique_id=1331139626]
+collision_mask = 0
+script = ExtResource("1_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1088070257]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="." unique_id=280466804]
+script = ExtResource("2_r")
+points = PackedVector2Array(-160, -20, 160, -20, 160, 20, -160, 20)
+fill_color = Color(0.55, 0.33, 0.22, 1)
+outline_color = Color(0.2, 0.1, 0.07, 1)
+outline_width = 4.0
+
+[node name="Jet" type="Node2D" parent="." unique_id=550423984]
+z_index = -3
+script = ExtResource("2_r")
+points = PackedVector2Array(-45, 20, 45, 20, 35, 600, -35, 600)
+fill_color = Color(0.92, 0.97, 1, 0.55)
+outline_color = Color(1, 1, 1, 0.5)
+outline_width = 2.0

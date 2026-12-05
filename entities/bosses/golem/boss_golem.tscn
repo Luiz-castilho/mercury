@@ -1,0 +1,304 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://entities/bosses/golem/boss_golem.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
+[ext_resource type="Script" path="res://entities/bosses/golem/boss_region.gd" id="3_r"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="4_r"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="5_r"]
+
+[sub_resource type="RectangleShape2D" id="Rect_TorsoBody"]
+size = Vector2(290, 220)
+
+[sub_resource type="RectangleShape2D" id="Rect_HeadBody"]
+size = Vector2(110, 100)
+
+[sub_resource type="RectangleShape2D" id="Rect_UpperArmBody"]
+size = Vector2(66, 220)
+
+[sub_resource type="RectangleShape2D" id="Rect_ForearmBody"]
+size = Vector2(70, 210)
+
+[sub_resource type="RectangleShape2D" id="Rect_HandDamage"]
+size = Vector2(120, 110)
+
+[sub_resource type="RectangleShape2D" id="Rect_HandParry"]
+size = Vector2(140, 130)
+
+[sub_resource type="RectangleShape2D" id="Rect_HandWeak"]
+size = Vector2(110, 100)
+
+[sub_resource type="RectangleShape2D" id="Rect_LegFrontBody"]
+size = Vector2(100, 200)
+
+[sub_resource type="RectangleShape2D" id="Rect_FootDamage"]
+size = Vector2(190, 50)
+
+[sub_resource type="RectangleShape2D" id="Rect_FootWeak"]
+size = Vector2(170, 44)
+
+[sub_resource type="RectangleShape2D" id="Rect_LegBackBody"]
+size = Vector2(100, 200)
+
+[node name="BossGolem" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_r")
+max_health = 60
+
+[node name="Rig" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="LegBack" type="Node2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(-70, -200)
+z_index = -2
+
+[node name="Visual" type="Node2D" parent="Rig/LegBack"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-48, 0, 48, 0, 58, 120, 105, 172, 105, 202, -75, 202, -62, 120)
+fill_color = Color(0.46, 0.29, 0.18, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="LegFront" type="Node2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(70, -200)
+z_index = 0
+
+[node name="Visual" type="Node2D" parent="Rig/LegFront"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-48, 0, 48, 0, 58, 120, 105, 172, 105, 202, -75, 202, -62, 120)
+fill_color = Color(0.62, 0.4, 0.24, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="Torso" type="Node2D" parent="Rig"]
+unique_name_in_owner = true
+position = Vector2(0, -200)
+z_index = 1
+
+[node name="Visual" type="Node2D" parent="Rig/Torso"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-125, 0, -165, -50, -160, -150, -105, -215, 95, -220, 150, -160, 135, -60, 105, 0)
+fill_color = Color(0.62, 0.4, 0.24, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="ArmBack" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(-70, -160)
+z_index = -1
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/ArmBack"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-34, -30, 34, -30, 30, 210, -30, 210)
+fill_color = Color(0.46, 0.29, 0.18, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="Volcano" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/Volcano"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-165, -60, -165, -170, -120, -330, -95, -345, -62, -330, -30, -215, -90, -100)
+fill_color = Color(0.34, 0.2, 0.14, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="Head" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(45, -215)
+z_index = 1
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/Head"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-48, 0, -60, -60, -34, -100, 42, -100, 68, -60, 58, 0)
+fill_color = Color(0.62, 0.4, 0.24, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="Eye" type="Node2D" parent="Rig/Torso/Head"]
+unique_name_in_owner = true
+position = Vector2(35, -62)
+z_index = 1
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/Head/Eye"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-12, -4, 14, -8, 16, 4, -8, 8)
+fill_color = Color(1, 0.85, 0.3, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="ChestGlow" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(0, 0)
+z_index = 1
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/ChestGlow"]
+script = ExtResource("2_r")
+points = PackedVector2Array(92, -150, 106, -125, 96, -110, 110, -85, 100, -70, 94, -90, 102, -108, 90, -128)
+fill_color = Color(1, 0.55, 0.15, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="ArmFront" type="Node2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(70, -160)
+z_index = 2
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/ArmFront"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-34, -30, 34, -30, 30, 210, -30, 210)
+fill_color = Color(0.62, 0.4, 0.24, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="Forearm" type="Node2D" parent="Rig/Torso/ArmFront"]
+unique_name_in_owner = true
+position = Vector2(0, 210)
+z_index = 0
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/ArmFront/Forearm"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-30, -24, 30, -24, 36, 200, -36, 200)
+fill_color = Color(0.62, 0.4, 0.24, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="Hand" type="Node2D" parent="Rig/Torso/ArmFront/Forearm"]
+unique_name_in_owner = true
+position = Vector2(0, 210)
+z_index = 1
+
+[node name="Visual" type="Node2D" parent="Rig/Torso/ArmFront/Forearm/Hand"]
+script = ExtResource("2_r")
+points = PackedVector2Array(-52, -12, 52, -12, 58, 70, 0, 100, -58, 70)
+fill_color = Color(0.46, 0.29, 0.18, 1)
+outline_color = Color(0.2, 0.11, 0.07, 1)
+outline_width = 5.0
+
+[node name="FootTip" type="Marker2D" parent="Rig/LegFront"]
+unique_name_in_owner = true
+position = Vector2(105, 200)
+
+[node name="ElbowAnchor" type="Marker2D" parent="Rig/Torso/ArmFront"]
+unique_name_in_owner = true
+position = Vector2(0, 210)
+
+[node name="ChestCrack" type="Marker2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(100, -110)
+
+[node name="VolcanoTip" type="Marker2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(-105, -345)
+
+[node name="TorsoBody" type="Area2D" parent="Rig/Torso"]
+unique_name_in_owner = true
+position = Vector2(0, -110)
+script = ExtResource("3_r")
+kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/TorsoBody"]
+shape = SubResource("Rect_TorsoBody")
+
+[node name="HeadBody" type="Area2D" parent="Rig/Torso/Head"]
+unique_name_in_owner = true
+position = Vector2(0, -50)
+script = ExtResource("3_r")
+kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/Head/HeadBody"]
+shape = SubResource("Rect_HeadBody")
+
+[node name="UpperArmBody" type="Area2D" parent="Rig/Torso/ArmFront"]
+unique_name_in_owner = true
+position = Vector2(0, 90)
+script = ExtResource("3_r")
+kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/ArmFront/UpperArmBody"]
+shape = SubResource("Rect_UpperArmBody")
+
+[node name="ForearmBody" type="Area2D" parent="Rig/Torso/ArmFront/Forearm"]
+unique_name_in_owner = true
+position = Vector2(0, 100)
+script = ExtResource("3_r")
+kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/ArmFront/Forearm/ForearmBody"]
+shape = SubResource("Rect_ForearmBody")
+
+[node name="HandDamage" type="Area2D" parent="Rig/Torso/ArmFront/Forearm/Hand"]
+unique_name_in_owner = true
+position = Vector2(0, 40)
+script = ExtResource("3_r")
+kind = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/ArmFront/Forearm/Hand/HandDamage"]
+shape = SubResource("Rect_HandDamage")
+
+[node name="HandParry" type="Area2D" parent="Rig/Torso/ArmFront/Forearm/Hand"]
+unique_name_in_owner = true
+position = Vector2(0, 40)
+script = ExtResource("3_r")
+kind = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/ArmFront/Forearm/Hand/HandParry"]
+shape = SubResource("Rect_HandParry")
+
+[node name="HandWeak" type="Area2D" parent="Rig/Torso/ArmFront/Forearm/Hand" node_paths=PackedStringArray("health")]
+unique_name_in_owner = true
+position = Vector2(0, 45)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_r")
+health = NodePath("../../../../../../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/Torso/ArmFront/Forearm/Hand/HandWeak"]
+shape = SubResource("Rect_HandWeak")
+
+[node name="LegFrontBody" type="Area2D" parent="Rig/LegFront"]
+unique_name_in_owner = true
+position = Vector2(0, 100)
+script = ExtResource("3_r")
+kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/LegFront/LegFrontBody"]
+shape = SubResource("Rect_LegFrontBody")
+
+[node name="FootDamage" type="Area2D" parent="Rig/LegFront"]
+unique_name_in_owner = true
+position = Vector2(25, 182)
+script = ExtResource("3_r")
+kind = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/LegFront/FootDamage"]
+shape = SubResource("Rect_FootDamage")
+
+[node name="FootWeak" type="Area2D" parent="Rig/LegFront" node_paths=PackedStringArray("health")]
+unique_name_in_owner = true
+position = Vector2(25, 180)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_r")
+health = NodePath("../../../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/LegFront/FootWeak"]
+shape = SubResource("Rect_FootWeak")
+
+[node name="LegBackBody" type="Area2D" parent="Rig/LegBack"]
+unique_name_in_owner = true
+position = Vector2(0, 100)
+script = ExtResource("3_r")
+kind = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rig/LegBack/LegBackBody"]
+shape = SubResource("Rect_LegBackBody")

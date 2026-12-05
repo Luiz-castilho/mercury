@@ -10,35 +10,39 @@ config_version=5
 
 [application]
 
-config/name="fase_mercurio"
-run/main_scene="uid://c2ytre4ro1s43"
-config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/name="RE:SOURCE"
+run/main_scene="res://ui/main_menu/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
-SceneManager="*uid://dr1jiqvx0s8br"
-MusicManager="*res://scripts/music_manager.gd"
+EventBus="*res://core/event_bus/event_bus.gd"
+GameState="*res://core/game_state/game_state.gd"
+Controls="*res://core/controls/controls.gd"
+SceneManager="*res://core/scene_manager/scene_manager.gd"
+Music="*res://core/music/music.gd"
+Settings="*res://core/settings/settings.gd"
 
 [display]
 
-window/size/viewport_width=1900
+window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
 
 [layer_names]
 
-2d_physics/layer_1="Player"
-2d_physics/layer_2="Chão"
-2d_physics/layer_3="Plataforma"
-2d_physics/layer_4="inimigos"
-2d_physics/layer_5="Dano"
-2d_physics/layer_6="Objetos"
-2d_physics/layer_7="BarreiraInimigos"
-
-[physics]
-
-3d/physics_engine="Jolt Physics"
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemy"
+2d_physics/layer_4="player_projectile"
+2d_physics/layer_5="enemy_projectile"
+2d_physics/layer_6="oneway"
+2d_physics/layer_7="breakable"
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.03, 0.04, 0.09, 1)

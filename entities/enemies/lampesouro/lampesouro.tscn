@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dfnsykssvagx8"]
+
+[ext_resource type="Script" path="res://entities/enemies/lampesouro/lampesouro.gd" id="1_s8j18"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/enemies/lampesouro/lampesouro_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(89, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(340, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_laser"]
+size = Vector2(230, 56)
+
+[node name="lampisouro" type="CharacterBody2D" unique_id=1840397562 node_paths=PackedStringArray("detection_area", "laser_pivot", "telegraph", "laser_hitbox", "sprite")]
+collision_layer = 4
+collision_mask = 65
+script = ExtResource("1_s8j18")
+detection_area = NodePath("DetectionArea")
+laser_pivot = NodePath("Laser")
+telegraph = NodePath("Laser/Telegraph")
+laser_hitbox = NodePath("Laser/LaserHitBox")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=913291189]
+position = Vector2(12.5, -7)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=960294572]
+position = Vector2(11.55, -12.525)
+scale = Vector2(0.37549022, 0.3676166)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=882933645]
+collision_mask = 2
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=255852464]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_detect")
+
+[node name="Laser" type="Node2D" parent="." unique_id=1979599089]
+
+[node name="Telegraph" type="Polygon2D" parent="Laser" unique_id=2103884283]
+visible = false
+color = Color(1, 0.35, 0.2, 0.35)
+polygon = PackedVector2Array(30, -34, 260, -34, 260, 22, 30, 22)
+
+[node name="LaserHitBox" type="Area2D" parent="Laser" unique_id=1247423234]
+collision_mask = 2
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Laser/LaserHitBox" unique_id=1239618213]
+position = Vector2(145, -6)
+shape = SubResource("RectangleShape2D_laser")

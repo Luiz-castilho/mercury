@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://world/spider_geyser/spider_geyser.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://entities/enemies/spider/spider.tscn" id="2_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="3_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(1800, 400)
+
+[node name="SpiderGeyser" type="Node2D"]
+script = ExtResource("1_r")
+spider_scene = ExtResource("2_r")
+
+[node name="Vent" type="Node2D" parent="."]
+script = ExtResource("3_r")
+points = PackedVector2Array(-60, 0, -30, -22, 30, -22, 60, 0)
+fill_color = Color(0.75, 0.88, 0.95, 1)
+outline_color = Color(0.2, 0.3, 0.4, 1)
+outline_width = 3
+
+[node name="Jet" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("3_r")
+points = PackedVector2Array(-35, -20, 35, -20, 22, -520, -22, -520)
+fill_color = Color(0.9, 0.97, 1, 0.7)
+outline_color = Color(1, 1, 1, 0.8)
+outline_width = 2
+
+[node name="Trigger" type="Area2D" parent="."]
+position = Vector2(0, -200)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+shape = SubResource("RectangleShape2D_1")

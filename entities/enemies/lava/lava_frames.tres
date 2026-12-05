@@ -1,0 +1,142 @@
+[gd_resource type="SpriteFrames" load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_walk_00.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_walk_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_walk_02.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_walk_03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_walk_04.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_walk_05.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_run_00.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_run_01.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_run_02.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_run_03.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_run_04.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_run_05.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_windup_00.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_fire_00.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_fire_01.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_hurt_00.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_die_00.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_die_01.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_die_02.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/lava/lava_die_03.png" id="20"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("4")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("5")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("8")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("9")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("10")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("11")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("12")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13")
+}],
+"loop": true,
+"name": &"windup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("15")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("15")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("18")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("19")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("20")
+}],
+"loop": false,
+"name": &"die",
+"speed": 6.0
+}]

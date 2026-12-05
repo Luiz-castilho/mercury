@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetPhysics" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/planet_physics.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+planet_name = "Mercúrio"
+gravity = 420.0
+fall_gravity_multiplier = 1.0
+max_fall_speed = 600.0
+jump_height = 230.5
+air_jump_height = 190.5
+run_speed = 450.0

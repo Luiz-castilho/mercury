@@ -1,0 +1,189 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://ui/level_select/level_select.gd" id="1_sel"]
+[ext_resource type="Script" path="res://ui/level_select/planet_button.gd" id="2_planet"]
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/planetas_bg.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/mercurio.png" id="4_mercurio"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/venus.png" id="5_venus"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/marte.png" id="6_marte"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/cadeado.png" id="7_lock"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/nome_mercurio.png" id="8_nm"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/nome_venus.png" id="9_nv"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/nome_marte.png" id="10_nt"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/moldura.png" id="11_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/planetas/titulo_selecionar_fase.png" id="12_title"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_voltar.png" id="13_back"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_config.png" id="14_config"]
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sel")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Mercurio" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 234.0
+offset_right = 595.0
+offset_bottom = 661.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("4_mercurio")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_planet")
+
+[node name="Lock" type="TextureRect" parent="Mercurio"]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 103.0
+offset_right = 321.0
+offset_bottom = 323.0
+mouse_filter = 2
+texture = ExtResource("7_lock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Venus" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 704.0
+offset_top = 397.0
+offset_right = 1245.0
+offset_bottom = 904.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("5_venus")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_planet")
+
+[node name="Lock" type="TextureRect" parent="Venus"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 146.0
+offset_right = 364.0
+offset_bottom = 366.0
+mouse_filter = 2
+texture = ExtResource("7_lock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Marte" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1334.0
+offset_top = 209.0
+offset_right = 1814.0
+offset_bottom = 659.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("6_marte")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_planet")
+
+[node name="Lock" type="TextureRect" parent="Marte"]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 106.0
+offset_right = 335.0
+offset_bottom = 326.0
+mouse_filter = 2
+texture = ExtResource("7_lock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="NomeMercurio" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 695.0
+offset_right = 521.0
+offset_bottom = 744.0
+mouse_filter = 2
+texture = ExtResource("8_nm")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="NomeVenus" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 856.0
+offset_top = 924.0
+offset_right = 1080.0
+offset_bottom = 968.0
+mouse_filter = 2
+texture = ExtResource("9_nv")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="NomeMarte" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1467.0
+offset_top = 702.0
+offset_right = 1686.0
+offset_bottom = 741.0
+mouse_filter = 2
+texture = ExtResource("10_nt")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Moldura" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Titulo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 705.0
+offset_top = 44.0
+offset_right = 1200.0
+offset_bottom = 86.0
+mouse_filter = 2
+texture = ExtResource("12_title")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Voltar" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 30.0
+offset_right = 159.0
+offset_bottom = 114.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("13_back")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Config" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1765.0
+offset_top = 27.0
+offset_right = 1863.0
+offset_bottom = 105.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("14_config")
+ignore_texture_size = true
+stretch_mode = 0

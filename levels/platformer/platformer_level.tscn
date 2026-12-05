@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://levels/platformer/platformer_level.gd" id="1_lvl"]
+[ext_resource type="PackedScene" path="res://entities/players/platformer/player_platformer.tscn" id="2_hero"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="3_vis"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Resource" path="res://data/physics/venus_physics.tres" id="90_phys"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(4000, 60)
+
+[node name="PlatformerLevel" type="Node2D"]
+script = ExtResource("1_lvl")
+
+[node name="Projectiles" type="Node2D" parent="." groups=["projectile_container"]]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(960, 1050)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Visual" type="Node2D" parent="Floor"]
+script = ExtResource("3_vis")
+points = PackedVector2Array(-2000, -30, 2000, -30, 2000, 30, -2000, 30)
+fill_color = Color(0.1, 0.13, 0.17, 1)
+outline_color = Color(0.5, 0.6, 0.65, 1)
+outline_width = 4.0
+
+[node name="PlayerPlatformer" parent="." instance=ExtResource("2_hero")]
+physics = ExtResource("90_phys")
+position = Vector2(300, 940)
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

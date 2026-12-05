@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/golem/golem.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://entities/enemies/golem/sand_beam.tscn" id="2_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="3_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(140, 220)
+
+[node name="Golem" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_r")
+beam_scene = ExtResource("2_r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -110)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_r")
+points = PackedVector2Array(-70, 0, -82, -80, -98, -150, -62, -190, -30, -200, -20, -236, 26, -236, 40, -200, 84, -186, 104, -128, 78, -70, 70, 0)
+fill_color = Color(0.62, 0.42, 0.26, 1)
+outline_color = Color(0.25, 0.14, 0.08, 1)
+outline_width = 5.0

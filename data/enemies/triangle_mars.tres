@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/enemy_data.gd" id="1_ed"]
+
+[resource]
+script = ExtResource("1_ed")
+display_name = "Triangulo (Marte)"
+max_hp = 6
+score_value = 120
+size = Vector2(80, 70)

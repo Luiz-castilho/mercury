@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://world/breakable/breakable_block.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="3_r"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(100, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(124, 224)
+
+[node name="Stalactite" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_r")
+fall_on_break = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_r")
+points = PackedVector2Array(-50, -100, 50, -100, 0, 100)
+fill_color = Color(0.75, 0.9, 1, 1)
+outline_color = Color(0.12, 0.08, 0.06, 1)
+outline_width = 4
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_r")
+max_health = 1
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_r")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_2")

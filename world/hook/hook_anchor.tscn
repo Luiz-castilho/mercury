@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="1_r"]
+
+
+[node name="HookAnchor" type="Node2D" groups=["hook_anchors"]]
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("1_r")
+points = PackedVector2Array(-30, 0, -34, -18, -14, -34, 16, -34, 34, -16, 28, 6, 0, 14)
+fill_color = Color(0.45, 0.4, 0.42, 1)
+outline_color = Color(0.15, 0.12, 0.12, 1)
+outline_width = 4

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/weapon_data.gd" id="1_wd"]
+[ext_resource type="PackedScene" path="res://entities/projectiles/bullet.tscn" id="2_pr"]
+
+[resource]
+script = ExtResource("1_wd")
+display_name = "Canhao"
+projectile_scene = ExtResource("2_pr")
+capacity = 7
+starting_ammo = -1
+reloadable = true
+reload_time = 1.4
+cooldown = 0.25

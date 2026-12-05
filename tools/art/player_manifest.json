@@ -1,0 +1,33 @@
+{
+ "canvas": 256,
+ "feet_y": 244,
+ "stand_h": 168,
+ "frames": [
+  "crouch_00",
+  "fall_00",
+  "idle_00",
+  "jump_start_00",
+  "land_00",
+  "land_01",
+  "land_02",
+  "profile_00",
+  "rise_00",
+  "rise_01",
+  "rise_02",
+  "run_00",
+  "run_01",
+  "run_02",
+  "run_03",
+  "run_04",
+  "run_05",
+  "run_06",
+  "run_07",
+  "run_08",
+  "run_09",
+  "run_10",
+  "wait_00",
+  "wait_01",
+  "wait_02",
+  "wait_03"
+ ]
+}

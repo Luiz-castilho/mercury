@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PlanetPhysics" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/planet_physics.gd" id="1_pp"]
+[ext_resource type="Resource" path="res://data/physics/mars_survival.tres" id="2_sr"]
+[ext_resource type="PackedScene" path="res://effects/red_smoke/red_smoke.tscn" id="3_smoke"]
+
+[resource]
+script = ExtResource("1_pp")
+planet_name = "Marte"
+gravity = 185.0
+fall_gravity_multiplier = 1.0
+max_fall_speed = 1400.0
+jump_height = 238.4
+air_jump_height = 200.0
+run_speed = 320.0
+fall_damage_speed = 650.0
+fall_damage = 1
+survival_rules = ExtResource("2_sr")
+survival_breach_smoke = ExtResource("3_smoke")

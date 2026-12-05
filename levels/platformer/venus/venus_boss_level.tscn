@@ -1,0 +1,54 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://levels/platformer/venus/venus_boss_level.gd" id="1_lvl"]
+[ext_resource type="PackedScene" path="res://entities/players/platformer/player_platformer.tscn" id="2_hero"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="3_pause"]
+[ext_resource type="TileSet" path="res://levels/platformer/venus/venus_tileset.tres" id="4_ts"]
+[ext_resource type="Script" path="res://components/platformer/backdrop/backdrop.gd" id="5_bd"]
+[ext_resource type="Script" path="res://components/platformer/backdrop/backdrop_layer.gd" id="6_bl"]
+[ext_resource type="Texture2D" path="res://assets/environments/venus/backgrounds/bg_boss.png" id="7_bg"]
+[ext_resource type="PackedScene" path="res://entities/bosses/magnar/magnar.tscn" id="8_boss"]
+[ext_resource type="Texture2D" path="res://assets/environments/venus/props/pickup_crystal.png" id="12_pick"]
+[ext_resource type="Resource" path="res://data/physics/venus_physics.tres" id="90_phys"]
+
+[node name="VenusBossLevel" type="Node2D"]
+script = ExtResource("1_lvl")
+level_title = "MAGNAR"
+pickup_texture = ExtResource("12_pick")
+boss_scene = ExtResource("8_boss")
+boss_title = "MAGNAR"
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -10
+script = ExtResource("5_bd")
+
+[node name="Scene" type="Sprite2D" parent="Backdrop"]
+texture = ExtResource("7_bg")
+centered = false
+script = ExtResource("6_bl")
+scroll_factor = Vector2(0, 0)
+base_y = 0.0
+repeat_x = false
+
+[node name="Projectiles" type="Node2D" parent="." groups=["projectile_container"]]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Props" type="Node2D" parent="World"]
+
+[node name="Terrain" type="TileMapLayer" parent="World"]
+tile_set = ExtResource("4_ts")
+
+[node name="Hazards" type="Node2D" parent="World"]
+
+[node name="Pickups" type="Node2D" parent="World"]
+
+[node name="Enemies" type="Node2D" parent="World"]
+
+[node name="Exit" type="Node2D" parent="World"]
+
+[node name="PlayerPlatformer" parent="." instance=ExtResource("2_hero")]
+physics = ExtResource("90_phys")
+position = Vector2(400, 800)
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PlanetPhysics" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/planet_physics.gd" id="1_pp"]
+
+[resource]
+script = ExtResource("1_pp")
+planet_name = "Vênus"
+gravity = 2600.0
+fall_gravity_multiplier = 1.5
+max_fall_speed = 1400.0
+jump_height = 196.2
+air_jump_height = 166.3
+run_speed = 540.0
+granted_upgrades = PackedStringArray("double_jump", "dash")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/level_data.gd" id="1_ld"]
+[ext_resource type="PackedScene" path="res://levels/shooter/level_02/level_02.tscn" id="2_sc"]
+[ext_resource type="PackedScene" path="res://levels/platformer/venus/venus_level.tscn" id="3_pl"]
+[ext_resource type="PackedScene" path="res://levels/platformer/venus/venus_boss_level.tscn" id="4_boss"]
+
+[resource]
+script = ExtResource("1_ld")
+display_name = "Fase 2 - Enxame (Vênus)"
+level_type = "shooter"
+scene = ExtResource("2_sc")
+planet_scene = ExtResource("3_pl")
+boss_scene = ExtResource("4_boss")
+arrival_cutscene = &"venus"
+reward_ability = &"shield"
+travel_music = &"travel_venus"
+planet_music = &"venus"

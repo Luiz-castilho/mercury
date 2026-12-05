@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/menu_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_jogar.png" id="3_jogar"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_creditos.png" id="4_creditos"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_sair.png" id="5_sair"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_config.png" id="6_config"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Jogar" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1419.0
+offset_top = 665.0
+offset_right = 1811.0
+offset_bottom = 776.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("3_jogar")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Creditos" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1419.0
+offset_top = 787.0
+offset_right = 1812.0
+offset_bottom = 881.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("4_creditos")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Sair" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 924.0
+offset_right = 158.0
+offset_bottom = 1003.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("5_sair")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Config" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 925.0
+offset_right = 263.0
+offset_bottom = 1001.0
+mouse_default_cursor_shape = 2
+focus_mode = 0
+texture_normal = ExtResource("6_config")
+ignore_texture_size = true
+stretch_mode = 0

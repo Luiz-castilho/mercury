@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SurvivalRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/survival_rules.gd" id="1_sr"]
+
+[resource]
+script = ExtResource("1_sr")
+freeze_time = 30.0
+storm_duration_factor = 5.0
+cold_recover_rate = 3.0
+suit_ground_limit = 15.0
+suit_air_reset_time = 0.25
+crouch_required = 5.0
+crouch_interval = 75.0
+crouch_grace = 20.0
+suffocation_limit = 8.0
+suffocation_recover_rate = 2.0

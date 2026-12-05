@@ -1,0 +1,58 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://levels/platformer/venus/venus_level.gd" id="1_lvl"]
+[ext_resource type="PackedScene" path="res://entities/players/platformer/player_platformer.tscn" id="2_hero"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="3_pause"]
+[ext_resource type="TileSet" path="res://levels/platformer/venus/venus_tileset.tres" id="4_ts"]
+[ext_resource type="Script" path="res://components/platformer/backdrop/backdrop.gd" id="5_bd"]
+[ext_resource type="Script" path="res://components/platformer/backdrop/backdrop_layer.gd" id="6_bl"]
+[ext_resource type="Texture2D" path="res://assets/environments/venus/backgrounds/bg_scene.png" id="7_scene"]
+[ext_resource type="Texture2D" path="res://assets/environments/venus/props/pickup_crystal.png" id="12_pick"]
+[ext_resource type="PackedScene" path="res://entities/enemies/lava/lava_beast.tscn" id="13_enemy"]
+[ext_resource type="Script" path="res://levels/platformer/venus/venus_weather.gd" id="15_wx"]
+[ext_resource type="PackedScene" path="res://entities/enemies/flyer/flyer_beast.tscn" id="16_fly"]
+[ext_resource type="Resource" path="res://data/physics/venus_physics.tres" id="90_phys"]
+
+[node name="VenusLevel" type="Node2D"]
+script = ExtResource("1_lvl")
+level_title = "VÊNUS"
+pickup_texture = ExtResource("12_pick")
+enemy_scene = ExtResource("13_enemy")
+flyer_scene = ExtResource("16_fly")
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -10
+script = ExtResource("5_bd")
+
+[node name="Scene" type="Sprite2D" parent="Backdrop"]
+texture = ExtResource("7_scene")
+centered = false
+script = ExtResource("6_bl")
+scroll_factor = Vector2(0.08, 0.08)
+base_y = -160.0
+
+[node name="Weather" type="CanvasLayer" parent="."]
+script = ExtResource("15_wx")
+
+[node name="Projectiles" type="Node2D" parent="." groups=["projectile_container"]]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Props" type="Node2D" parent="World"]
+
+[node name="Terrain" type="TileMapLayer" parent="World"]
+tile_set = ExtResource("4_ts")
+
+[node name="Hazards" type="Node2D" parent="World"]
+
+[node name="Pickups" type="Node2D" parent="World"]
+
+[node name="Enemies" type="Node2D" parent="World"]
+
+[node name="Exit" type="Node2D" parent="World"]
+
+[node name="PlayerPlatformer" parent="." instance=ExtResource("2_hero")]
+physics = ExtResource("90_phys")
+position = Vector2(400, 1300)
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]

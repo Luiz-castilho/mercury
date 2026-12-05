@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://qe45hiuxnyf5"]
+
+[ext_resource type="Script" path="res://levels/platformer/mars/mars_base_level.gd" id="1_lvl"]
+[ext_resource type="PackedScene" path="res://entities/players/platformer/player_platformer.tscn" id="2_hero"]
+[ext_resource type="Script" path="res://components/platformer/screen_lock/screen_lock.gd" id="3_lock"]
+[ext_resource type="Script" path="res://ui/platformer_hud/platformer_hud.gd" id="4_hud"]
+[ext_resource type="Resource" path="res://data/physics/mars_physics.tres" id="8_phys"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://ui/screen_overlays/screen_overlays.tscn" id="6_ov"]
+[ext_resource type="PackedScene" path="res://effects/effects_spawner/effects_spawner.tscn" id="7_fx"]
+
+[node name="MarsBaseLevel" type="Node2D" unique_id=1569331195]
+script = ExtResource("1_lvl")
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=396535932 groups=["projectile_container"]]
+
+[node name="PlayerPlatformer" parent="." unique_id=1023376598 instance=ExtResource("2_hero")]
+position = Vector2(300, 880)
+physics = ExtResource("8_phys")
+
+[node name="ScreenLock" type="Camera2D" parent="." unique_id=594376630 node_paths=PackedStringArray("target")]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+script = ExtResource("3_lock")
+target = NodePath("../PlayerPlatformer")
+
+[node name="ScreenOverlays" parent="." unique_id=1166631761 instance=ExtResource("6_ov")]
+
+[node name="EffectsSpawner" parent="." unique_id=786119055 instance=ExtResource("7_fx")]
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=9524177]
+script = ExtResource("4_hud")
+
+[node name="PauseMenu" parent="." unique_id=774455560 instance=ExtResource("5_pause")]

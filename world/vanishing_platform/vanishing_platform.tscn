@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c7ayq2qf1aw1o"]
+
+[ext_resource type="Script" path="res://world/vanishing_platform/vanishing_platform.gd" id="1_damtg"]
+[ext_resource type="Texture2D" path="res://assets/environments/mercury/props/vanish_platform.png" id="2_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcwew"]
+size = Vector2(504, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxifr"]
+size = Vector2(470, 40)
+
+[node name="vanishplataform" type="StaticBody2D" unique_id=50273258 node_paths=PackedStringArray("trigger", "collision", "sprite")]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_damtg")
+trigger = NodePath("Trigger")
+collision = NodePath("CollisionShape2D")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=437662242]
+position = Vector2(55, 9)
+shape = SubResource("RectangleShape2D_lcwew")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=710747197]
+position = Vector2(55, 9)
+scale = Vector2(0.774, 0.774)
+texture = ExtResource("2_art")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1991920977]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1513622475]
+position = Vector2(55, -60)
+shape = SubResource("RectangleShape2D_rxifr")

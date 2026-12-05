@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cadqin153gawt"]
+
+[ext_resource type="Script" path="res://world/damage_geyser/damage_geyser.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(100, 700)
+
+[node name="DamageGeyser" type="Node2D" unique_id=1505327320]
+script = ExtResource("1_r")
+
+[node name="Crack" type="Node2D" parent="." unique_id=1192945879]
+script = ExtResource("2_r")
+points = PackedVector2Array(-55, -2, 55, -2, 70, 6, -70, 6)
+fill_color = Color(0.15, 0.08, 0.08, 1)
+outline_color = Color(0.05, 0.03, 0.03, 1)
+
+[node name="Jet" type="Node2D" parent="." unique_id=1627235426]
+z_index = 2
+script = ExtResource("2_r")
+points = PackedVector2Array(-45, 0, 45, 0, 30, -700, -30, -700)
+fill_color = Color(0.95, 0.98, 1, 0.85)
+outline_color = Color(1, 1, 1, 0.9)
+
+[node name="JetArea" type="Area2D" parent="." unique_id=1095544193]
+position = Vector2(0, -350)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JetArea" unique_id=830689062]
+shape = SubResource("RectangleShape2D_1")

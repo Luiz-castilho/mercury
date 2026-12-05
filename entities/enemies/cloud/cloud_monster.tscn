@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://entities/enemies/cloud/cloud_monster.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/monster_sprite/monster_sprite.gd" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/characters/monsters/cloud/cloud_sheet.png" id="9_tex"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="3_r"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(150, 110)
+
+[node name="CloudMonster" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+script = ExtResource("2_r")
+sheet = ExtResource("9_tex")
+preset = 1
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_r")
+max_health = 4
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_r")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="BodyArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea"]
+shape = SubResource("RectangleShape2D_1")

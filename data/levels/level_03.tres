@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/definitions/level_data.gd" id="1_ld"]
+[ext_resource type="PackedScene" path="res://levels/shooter/level_03/level_03.tscn" id="2_sc"]
+[ext_resource type="PackedScene" path="res://levels/platformer/mars/mars_level.tscn" id="3_pl"]
+
+[resource]
+script = ExtResource("1_ld")
+display_name = "Fase 3 - Marte"
+level_type = "shooter"
+scene = ExtResource("2_sc")
+planet_scene = ExtResource("3_pl")
+arrival_cutscene = &"marte"
+reward_ability = &"pulse"
+travel_music = &"travel_mars"
+planet_music = &"mars"
